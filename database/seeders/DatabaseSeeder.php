@@ -52,7 +52,9 @@ class DatabaseSeeder extends Seeder
 
         // 5. Seed Mahasiswa
         $this->command->info('5️⃣ Seeding mahasiswa...');
-        $this->seedMahasiswa();
+        $this->call([
+            Tplk004MahasiswaSeeder::class,
+        ]);
         $this->command->info('✅ Mahasiswa seeded');
 
         // 6. Seed Pertemuan
@@ -116,38 +118,6 @@ class DatabaseSeeder extends Seeder
             DB::table('mata_kuliah')->updateOrInsert(
                 ['id' => $mk['id']],
                 $mk
-            );
-        }
-    }
-
-    private function seedMahasiswa(): void
-    {
-        $mahasiswa = [];
-        for ($id = 2; $id <= 32; $id++) {
-            $mahasiswa[] = [
-                'id' => $id,
-                'nama' => sprintf('MAHASISWA %02d', $id),
-                'nim' => sprintf('2399004%05d', $id),
-                'fakultas' => 'Teknik',
-                'kelas' => '06TPLK004',
-            ];
-        }
-
-        foreach ($mahasiswa as $mhs) {
-            $password = CredentialDefaults::mahasiswaDefaultPassword($mhs['nim']);
-
-            DB::table('mahasiswa')->updateOrInsert(
-                ['id' => $mhs['id']],
-                [
-                    'nama' => $mhs['nama'],
-                    'nim' => $mhs['nim'],
-                    'fakultas' => $mhs['fakultas'],
-                    'kelas' => $mhs['kelas'],
-                    'jenis_kelamin' => (rand(0, 1) == 1) ? 'L' : 'P',
-                    'password' => Hash::make($password),
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]
             );
         }
     }

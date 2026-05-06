@@ -57,7 +57,7 @@ class Tplk004MahasiswaSeeder extends Seeder
                 'email' => $nickname . '@tplk004.com',
                 'phone' => sprintf('08123456%04d', $index + 1),
                 'fakultas' => 'Ilmu Komputer',
-                'kelas' => 'TPLK004',
+                'kelas' => '06TPLK004',
                 'semester' => 6,
                 'jenis_kelamin' => $jenisKelamin,
                 'updated_at' => $now,
